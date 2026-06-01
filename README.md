@@ -1,5 +1,7 @@
 # README
 
+Hi, i'm Nadya. This is my first Rails Project.
+
 This README would normally document whatever steps are necessary to get the
 application up and running.
 
