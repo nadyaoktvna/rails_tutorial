@@ -1,0 +1,18 @@
+<% provide(:title, "All User") %>
+
+<div class="container">
+  <h1>Daftar Semua Pengguna</h1>
+
+  <%# pluralize butuh 2 hal: jumlah angka, dan kata yang ingin dijamakkan %>
+  <p>Terdapat <%= pluralize(@users.count, "user") %> terdaftar.</p>
+
+  <ul class="users-list">
+    <%# Looping: "Untuk setiap pengguna di dalam daftar @users, sebut dia 'user'" %>
+    <% @users.each do |user| %>
+      <li>
+        <%# Cetak nama user tersebut ke layar %>
+        <%= link_to user.name, user %> 
+      </li>
+    <% end %>
+  </ul>
+</div>

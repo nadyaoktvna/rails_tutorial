@@ -1,0 +1,43 @@
+<% provide(:title, "Sign up") %>
+
+<div class="auth-form-container">
+  <h1>Sign up</h1>
+
+  <%= form_with(model: @user, local: true) do |f| %>
+    
+    <% if @user.errors.any? %>
+      <div class="error-explanation">
+        <div class="alert danger">
+          The form contains <%= pluralize(@user.errors.count, "error") %>.
+        </div>
+        <ul>
+          <% @user.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :name %>
+      <%= f.text_field :name, placeholder: "Masukkan nama lengkap" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :email %>
+      <%= f.email_field :email, placeholder: "nama@email.com" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password %>
+      <%= f.password_field :password, placeholder: "Minimal 8 karakter" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password_confirmation, "Konfirmasi Password" %>
+      <%= f.password_field :password_confirmation, placeholder: "Ketik ulang password" %>
+    </div>
+
+    <%= f.submit "Create my account", class: "btn-submit" %>
+  <% end %>
+</div>

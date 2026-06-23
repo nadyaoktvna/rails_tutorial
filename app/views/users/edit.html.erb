@@ -1,0 +1,44 @@
+<% provide(:title, "Edit Profile") %>
+
+<div class="auth-form-container">
+  <h1>Update your profile</h1>
+
+  <%= form_with(model: @user, local: true) do |f| %>
+    
+    <%# Tampilkan error jika ada yang gagal divalidasi nanti %>
+    <% if @user.errors.any? %>
+      <div class="error-explanation">
+        <div class="alert danger">
+          The form contains <%= pluralize(@user.errors.count, "error") %>.
+        </div>
+        <ul>
+          <% @user.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :name %>
+      <%= f.text_field :name %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :email %>
+      <%= f.email_field :email %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password %>
+      <%= f.password_field :password, placeholder: "Leave blank if you don't want to change it" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password_confirmation, "Confirmation" %>
+      <%= f.password_field :password_confirmation, placeholder: "Leave blank if you don't want to change it" %>
+    </div>
+
+    <%= f.submit "Save changes", class: "btn-submit" %>
+  <% end %>
+</div>
