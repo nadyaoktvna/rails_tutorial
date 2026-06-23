@@ -1,0 +1,26 @@
+<% provide(:title, "Home") %>
+
+<div class="home-wrapper">
+  <% if logged_in? %>
+    <section class="hero-section dashboard-mode">
+      <h1>Welcome back, <%= current_user.name %>! 👋</h1>
+      <p class="subtitle">Ini adalah halaman dashboard utamamu. Apa yang ingin kamu lakukan hari ini?</p>
+      
+      <div class="action-buttons">
+        <%= link_to "Lihat Post", post_path, class: "btn btn-outline" %>
+        <%= link_to "Buat Sesuatu", '#', class: "btn btn-primary" %>
+      </div>
+    </section>
+
+  <% else %>
+    <section class="hero-section landing-mode">
+      <h1>Mulai Perjalanan Rails-mu</h1>
+      <p class="subtitle">Platform modern yang dibangun dengan Ruby on Rails 8. Bergabunglah untuk melihat fitur selengkapnya.</p>
+      
+      <div class="action-buttons">
+        <%= link_to "Login", login_path, class: "btn btn-outline" %>
+        <%= link_to "Sign Up", new_user_path, class: "btn btn-primary" %>
+      </div>
+    </section>
+  <% end %>
+</div>
