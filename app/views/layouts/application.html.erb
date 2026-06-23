@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "App" %></title>
+    <title> <%= yield(:title) %> | My Rails App</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="App">
@@ -18,11 +18,48 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <script>
+      (() => {
+        const theme = localStorage.getItem("theme") || "auto";
+
+        if (theme === "auto") {
+          const prefersDark =
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+          document.documentElement.setAttribute(
+            "data-bs-theme",
+            prefersDark ? "dark" : "light"
+          );
+        } else {
+          document.documentElement.setAttribute(
+            "data-bs-theme",
+            theme
+          );
+        }
+      })();
+    </script>
+
+    <%# Load All Asset Here! %>
+    <%= vite_client_tag %>
+    <%= vite_stylesheet_tag 'application' %>
+    <%= vite_javascript_tag 'application' %>
   </head>
 
   <body>
-    <%= yield %>
+    <header class="p-3 border-bottom">
+      <div class="container">
+        <%= render "shared/navbar"%>
+      </div>
+    </header>
+
+    <main class="container">
+      <% flash.each do |message_type, message| %>
+        <div class="alert alert-<%= message_type %>">
+          <%= message %>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </main>
   </body>
 </html>
