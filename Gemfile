@@ -70,3 +70,7 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem 'faker', "~> 2.20", group: :development
+gem 'will_paginate', '~> 3.3', group: :development
+gem 'bootstrap-will_paginate', '~> 1.0', group: :development
