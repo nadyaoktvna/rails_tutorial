@@ -10,8 +10,12 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_23_021403) do
-  create_table "users", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
+ActiveRecord::Schema[8.1].define(version: 2026_06_25_023200) do
+  create_table "users", charset: "utf8mb4", collation: "utf8mb4_uca1400_ai_ci", force: :cascade do |t|
+    t.boolean "activated"
+    t.datetime "activated_at"
+    t.string "activation_digest"
+    t.boolean "admin"
     t.datetime "created_at", null: false
     t.string "email"
     t.string "name"
