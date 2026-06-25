@@ -40,6 +40,10 @@
           </li>
 
           <li class="nav-item">
+            <%= link_to "Users", users_path, class: "nav-link #{current_page?(users_path) ? 'active fw-semibold' : ''}" %>
+          </li>
+
+          <li class="nav-item">
             <%= link_to "Post",
                 post_path,
                 class: "nav-link #{current_page?(post_path) ? 'active fw-semibold' : ''}" %>

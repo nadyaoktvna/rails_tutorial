@@ -1,0 +1,46 @@
+/* =========================================
+   Pagination Adaptif (Light & Dark Mode)
+   ========================================= */
+.pagination {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 0.35rem !important;
+  margin: 1.5rem 0 !important;
+  padding-left: 0 !important;
+  list-style: none !important;
+
+  a, span, em {
+    padding: 0.5rem 0.85rem !important;
+    text-decoration: none !important;
+    
+    // MENGGUNAKAN VARIABEL ADAPTIF BOOTSTRAP
+    color: var(--bs-primary) !important;
+    background-color: var(--bs-body-bg) !important; // Otomatis putih di light, hitam di dark
+    border: 1px solid var(--bs-border-color) !important; // Otomatis abu di light, abu-gelap di dark
+    
+    border-radius: 0.375rem !important;
+    transition: all 0.2s ease-in-out !important;
+  }
+
+  /* Gaya untuk angka halaman aktif */
+  .current {
+    background-color: var(--bs-primary) !important;
+    color: var(--bs-white) !important;
+    border-color: var(--bs-primary) !important;
+    font-weight: 700 !important;
+    cursor: default !important;
+  }
+
+  /* Efek saat mouse melayang (hover) */
+  a:hover {
+    background-color: var(--bs-secondary-bg) !important;
+    color: var(--bs-primary-text-emphasis) !important;
+  }
+
+  .disabled {
+    color: var(--bs-secondary-color) !important;
+    background-color: var(--bs-body-bg) !important;
+    border-color: var(--bs-border-color) !important;
+    pointer-events: none !important;
+  }
+}
