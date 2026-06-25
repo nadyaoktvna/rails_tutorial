@@ -1,18 +1,67 @@
-<% provide(:title, "All User") %>
+<% provide(:title, "All users") %>
 
-<div class="container">
-  <h1>Daftar Semua Pengguna</h1>
+<div class="row justify-content-center mt-5">
+  <div class="col-12 col-md-10 col-lg-8">
+    
+    <%# Bagian Header Halaman %>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="fw-bold mb-0">List All Users</h1>
+      <%# Badge untuk menampilkan jumlah total user dengan rapi %>
+      <span class="badge bg-primary rounded-pill fs-6 px-3 py-2 shadow-sm">
+        <%= pluralize(@users.count, "user") %>
+      </span>
+    </div>
 
-  <%# pluralize butuh 2 hal: jumlah angka, dan kata yang ingin dijamakkan %>
-  <p>Terdapat <%= pluralize(@users.count, "user") %> terdaftar.</p>
+    <%# Wadah Utama Daftar User %>
+    <div class="card shadow-sm border-0">
+      <div class="list-group list-group-flush rounded-3 overflow-hidden">
+        
+        <% @users.each do |user| %>
+          <%# d-flex align-items-center membuat foto dan nama sejajar vertikal dengan sempurna %>
+          <div class="list-group-item d-flex align-items-center justify-content-between p-3">
+            
+            <div class="d-flex align-items-center">
+              <%# 1. Tampilkan Gravatar kecil (ukuran 50px) %>
+              <div class="me-3">
+                <%= gravatar_for user, size: 50 %>
+              </div>
+              
+              <%# 2. Tampilkan Nama (sebagai link) dan Email %>
+              <div>
+                <h5 class="mb-0 fw-semibold">
+                  <%= link_to user.name, user, class: "text-decoration-none text-body-emphasis link-primary" %>
+                </h5>
+                <% if current_user.admin? %>
+                  <small class="text-muted"><%= user.email %></small>
+                <% end %>
+              </div>
+            </div>
 
-  <ul class="users-list">
-    <%# Looping: "Untuk setiap pengguna di dalam daftar @users, sebut dia 'user'" %>
-    <% @users.each do |user| %>
-      <li>
-        <%# Cetak nama user tersebut ke layar %>
-        <%= link_to user.name, user %> 
-      </li>
-    <% end %>
-  </ul>
+            <%# 3. Tombol Aksi di sebelah kanan %>
+            <div class="d-flex gap-2">
+              
+              <%# Tombol Hapus %>
+              <% if current_user.admin? && !current_user?(user) %>
+                <%= button_to "Delete", user, 
+                    method: :delete,
+                    form: { onsubmit: "return confirm('Are you sure you want to delete this user?');" }, 
+                    class: "btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold" %>
+              <% end %>
+
+              <%# Tombol Lihat Profil (Selalu muncul) %>
+              <%= link_to "See Profile", user, class: "btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold" %>
+            </div>
+
+          </div>
+        <% end %>
+
+      </div>
+    </div>
+
+    <%# TOMBOL PAGINATION BAWAH %>
+    <div class="d-flex justify-content-center mt-3">
+      <%= will_paginate @users %>
+    </div>
+
+  </div>
 </div>

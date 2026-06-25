@@ -1,0 +1,35 @@
+<% provide(:title, @user.name) %>
+
+<div class="row justify-content-center mt-5">
+  <div class="col-12 col-md-8 col-lg-6">
+    
+    <%# Card Profil (Card) %>
+    <div class="card shadow-sm border-0 text-center p-4 p-md-5">
+      
+      <%# Bagian Foto Profil (Gravatar) %>
+      <div class="mb-4">
+        <%= gravatar_for @user, size: 120 %>
+      </div>
+
+      <%# Identitas User %>
+      <h2 class="fw-bold mb-1"><%= @user.name %></h2>
+      <% if current_user.admin? || current_user?(@user) %>
+        <p class="text-muted mb-4"><%= @user.email %></p>
+      <% end %>
+
+      <hr class="w-50 mx-auto mb-4">
+
+      <%# Tombol Edit ini akan dirender jika user yang sedang login 
+          adalah pemilik asli dari profil ini. %>
+      <% if current_user == @user %>
+        <div>
+          <%= link_to edit_user_path(@user), class: "btn btn-outline-primary px-4 rounded-pill fw-semibold shadow-sm" do %>
+            <i class="bi bi-pencil-square me-2"></i> Edit Profile
+          <% end %>
+        </div>
+      <% end %>
+
+    </div>
+
+  </div>
+</div>
