@@ -15,16 +15,27 @@ module SessionsHelper
     elsif (user_id = cookies.encrypted[:user_id])
       user = User.find_by(id: user_id)
 
-      if user&.authenticated?(cookies.encrypted[:remember_token])
+      if user&.authenticated?(:remember, cookies[:remember_token])
         log_in user
         @current_user = user
       end
     end
   end
 
-  def logged_in?
-    !current_user.nil?
+  def logged_in_user
+    unless logged_in?
+      store_location # Simpan lokasi asal agar bisa redirect kembali
+      flash[:danger] = "Please log in."
+      redirect_to login_url, status: :see_other
+    end
   end
+
+  # Mengembalikan nilai 'true' jika user yang sedang dicek adalah user yang sedang login
+  def current_user?(user)
+    user && user == current_user
+  end
+
+  def logged_in?; !current_user.nil?; end
 
   # =====================
   # REMEMBER ME
@@ -34,7 +45,7 @@ module SessionsHelper
     user.remember
 
     cookies.permanent.encrypted[:user_id] = user.id
-    cookies.permanent.encrypted[:remember_token] = user.remember_token
+    cookies.permanent[:remember_token] = user.remember_token
   end
 
   def forget(user)
