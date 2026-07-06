@@ -1,35 +1,49 @@
 <% provide(:title, @user.name) %>
 
-<div class="row justify-content-center mt-5">
-  <div class="col-12 col-md-8 col-lg-6">
-    
-    <%# Card Profil (Card) %>
-    <div class="card shadow-sm border-0 text-center p-4 p-md-5">
-      
-      <%# Bagian Foto Profil (Gravatar) %>
-      <div class="mb-4">
-        <%= gravatar_for @user, size: 120 %>
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="d-flex align-items-center mb-5 gap-5">
+      <div class="flex-shrink-0">
+        <%= gravatar_for @user, size: 150, class: "rounded-circle border border-2" %>
       </div>
 
-      <%# Identitas User %>
-      <h2 class="fw-bold mb-1"><%= @user.name %></h2>
-      <% if current_user.admin? || current_user?(@user) %>
-        <p class="text-muted mb-4"><%= @user.email %></p>
-      <% end %>
-
-      <hr class="w-50 mx-auto mb-4">
-
-      <%# Tombol Edit ini akan dirender jika user yang sedang login 
-          adalah pemilik asli dari profil ini. %>
-      <% if current_user == @user %>
-        <div>
-          <%= link_to edit_user_path(@user), class: "btn btn-outline-primary px-4 rounded-pill fw-semibold shadow-sm" do %>
-            <i class="bi bi-pencil-square me-2"></i> Edit Profile
-          <% end %>
+      <div class="flex-grow-1">
+        <div class="d-flex align-items-center mb-3 gap-3">
+          <h2 class="fs-4 fw-bold mb-0"><%= @user.name %></h2>
+          
         </div>
-      <% end %>
 
+        <div class="mb-3">
+          <%= render 'shared/stats' %>
+        </div>
+
+        <div class="user-bio">
+          <p class="fw-normal mb-0"><%= @user.name %></p>
+          <p class="text-muted small"><%= @user.email %></p>
+        </div>
+        <% if current_user == @user %>
+            <%= link_to "Edit Profile", edit_user_path(@user), class: "btn btn-outline-secondary btn-sm" %>
+          <% else %>
+            <%= render 'relationships/follow_form' if logged_in? %>
+          <% end %>
+      </div>
     </div>
 
+    <hr>
+
+    <section class="microposts">
+      <div class="d-flex justify-content-center mb-4">
+        <span class="text-uppercase small fw-bold border-top border-dark pt-2 px-3">Posts</span>
+      </div>
+      
+      <ul class="list-group list-group-flush">
+        <%= render @microposts %>
+      </ul>
+      
+      <div class="mt-4">
+        <%= will_paginate @microposts, renderer: WillPaginate::ActionView::BootstrapLinkRenderer, 
+                 inner_window: 1, outer_window: 0 %>
+      </div>
+    </section>
   </div>
 </div>

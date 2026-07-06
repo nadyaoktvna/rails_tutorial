@@ -16,4 +16,12 @@ class ApplicationController < ActionController::Base
     redirect_to(session[:forwarding_url] || default)
     session.delete(:forwarding_url)
   end
+
+  def forbid_login_if_logged_in
+    if logged_in?
+      flash[:info] = "Anda sudah login."
+      redirect_to root_url
+    end
+  end
+  
 end

@@ -8,20 +8,7 @@
         <h1 class="text-center mb-4 fw-bold">Update your profile</h1>
 
         <%= form_with(model: @user, local: true) do |f| %>
-
-          <%# --- Blok Pesan Error ala Bootstrap --- %>
-          <% if @user.errors.any? %>
-            <div class="alert alert-danger shadow-sm">
-              <h5 class="alert-heading fs-6 mb-2">
-                The form contains <%= pluralize(@user.errors.count, "error") %>:
-              </h5>
-              <ul class="mb-0">
-                <% @user.errors.full_messages.each do |msg| %>
-                  <li><%= msg %></li>
-                <% end %>
-              </ul>
-            </div>
-          <% end %>
+          <%= render 'shared/error_messages', object: f.object %>
 
           <div class="mb-3">
             <%= f.label :name, class: "form-label fw-semibold" %>
