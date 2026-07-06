@@ -1,0 +1,7 @@
+<% provide(:title, "Edit Comment") %>
+
+<div class="mt-2">
+  <%= turbo_frame_tag @comment do %>
+    <%= render 'comments/form', micropost: @micropost, comment: @comment %>
+  <% end %>
+</div>

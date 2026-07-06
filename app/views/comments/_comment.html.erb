@@ -1,0 +1,31 @@
+<%= turbo_frame_tag comment do %>
+  <div class="d-flex mb-3 align-items-start gap-2" id="comment_<%= comment.id %>">
+    
+    <%# Avatar User  %>
+    <div class="flex-shrink-0">
+      <%= link_to gravatar_for(comment.user, size: 32, class: "rounded-circle"), comment.user %>
+    </div>
+
+    <%# Bubble Komentar %>
+    <div class="flex-grow-1 bg-muted border border-light p-2 px-3 rounded-3 shadow-sm">
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <%= link_to comment.user.name, comment.user, class: "fw-bold text-decoration-none text-muted small" %>
+        
+        <% if current_user == comment.user %>
+          <div class="d-flex gap-2">
+            <%= link_to edit_micropost_comment_path(comment.micropost, comment), class: "text-muted text-decoration-none" do %>
+              <i class="bi bi-pencil" style="font-size: 0.8rem;"></i>
+            <% end %>
+            <%= button_to [comment.micropost, comment], method: :delete, 
+                          data: { turbo_confirm: "Are you sure?" }, 
+                          class: "btn btn-link p-0 text-danger border-0" do %>
+              <i class="bi bi-trash" style="font-size: 0.8rem;"></i>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+      
+      <p class="mb-0 text-secondary" style="font-size: 0.95rem;"><%= comment.content %></p>
+    </div>
+  </div>
+<% end %>

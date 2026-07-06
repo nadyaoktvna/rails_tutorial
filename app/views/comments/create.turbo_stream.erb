@@ -1,0 +1,7 @@
+<%= turbo_stream.append "comments_#{@micropost.id}" do %>
+  <%= render @comment %>
+<% end %>
+
+<%= turbo_stream.replace "new_comment_#{@micropost.id}" do %>
+  <%= render 'comments/form', micropost: @micropost, comment: Comment.new %>
+<% end %>
