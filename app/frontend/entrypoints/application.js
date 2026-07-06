@@ -1,5 +1,7 @@
 import "bootstrap"
 import { initializeTheme } from "../javascript/theme"
+import "../javascript/micropost_form"
+import "../javascript/show_password"
 
 document.addEventListener("turbo:load", () => {
   initializeTheme()
