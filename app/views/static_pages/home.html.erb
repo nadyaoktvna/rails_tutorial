@@ -1,26 +1,74 @@
 <% provide(:title, "Home") %>
 
-<div class="home-wrapper">
-  <% if logged_in? %>
-    <section class="hero-section dashboard-mode">
-      <h1>Welcome back, <%= current_user.name %>! 👋</h1>
-      <p class="subtitle">Ini adalah halaman dashboard utamamu. Apa yang ingin kamu lakukan hari ini?</p>
-      
-      <div class="action-buttons">
-        <%= link_to "Lihat Post", post_path, class: "btn btn-outline" %>
-        <%= link_to "Buat Sesuatu", '#', class: "btn btn-primary" %>
+<% if logged_in? %>
+  <div class="row">
+    
+    <%# --- Profil & Form Micropost --- %>
+    <div class="col-md-4">
+      <%# Profil Card %>
+      <div class="card border-0 shadow-sm p-3 rounded-4 mb-4 bg-body">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <%= gravatar_for current_user, size: 60, class: "rounded-circle border border-3" %>
+            <h5 class="fw-bold ms-3 mb-0"><%= current_user.name %></h5>
+          </div>
+          <p class="text-muted small mb-1">Email: <%= current_user.email %></p>
+          <p class="text-muted small">Joined: <%= current_user.created_at.strftime("%B %d, %Y") %></p>
+          <p class="fw-bold mb-3">Microposts (<%= current_user.microposts.count %>)</p>
+          <%= link_to "View Profile", current_user, class: "btn btn-outline-primary btn-sm w-100" %>
+        </div>
       </div>
-    </section>
 
-  <% else %>
-    <section class="hero-section landing-mode">
-      <h1>Mulai Perjalanan Rails-mu</h1>
-      <p class="subtitle">Platform modern yang dibangun dengan Ruby on Rails 8. Bergabunglah untuk melihat fitur selengkapnya.</p>
-      
-      <div class="action-buttons">
-        <%= link_to "Login", login_path, class: "btn btn-outline" %>
-        <%= link_to "Sign Up", new_user_path, class: "btn btn-primary" %>
+      <%# Form Micropost %>
+      <div class="card border-0 shadow-sm p-3 rounded-4 mb-4 bg-body">
+        <div class="card-body">
+          <h6 class="fw-bold mb-3">Create Post</h6>
+          <%= render 'shared/micropost_form' %>
+        </div>
       </div>
-    </section>
-  <% end %>
-</div>
+    </div>
+
+    <%# --- List Micropost --- %>
+    <div class="col-md-8">
+      <div class="card border-0 shadow-sm rounded-4 bg-body">
+        <div class="card-body">
+          <h4 class="fw-bold mb-4">Micropost Feed</h4>
+          
+          <% if @feed_items.any? %>
+            <ul class="list-group list-group-flush">
+              <%= render @feed_items %>
+            </ul>
+            <p class="text-muted small mb-2">Page <strong><%= @feed_items.current_page %></strong> of <strong><%= @feed_items.total_pages %></strong></p>
+            <div class="d-flex justify-content-center mt-4">
+              <nav aria-label="Pagination">
+                <%= will_paginate @feed_items, renderer: WillPaginate::ActionView::BootstrapLinkRenderer, 
+                                  inner_window: 0, 
+                                  outer_window: 0,
+                                  class: "pagination pagination-sm" %>
+              </nav>
+            </div>
+          <% else %>
+            <p class="text-muted text-center py-5">No posts yet. Start by creating your first post!</p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<% else %>
+  <%# --- Tampilan Landing Page (Belum Login) --- %>
+  <div class="px-4 py-5 my-5 text-center">
+    <h1 class="display-4 fw-bold text-body-emphasis">Start your Rails journey!</h1>
+    <div class="col-lg-6 mx-auto">
+      <p class="lead mb-4 text-muted mt-3">
+        Modern platform built with Ruby on Rails. Join now to explore all the features.
+      </p>
+      
+      <%# d-sm-flex mengatur tombol berjajar ke samping di layar besar, dan menumpuk di layar HP %>
+      <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-4">
+        <%= link_to "Login", login_path, class: "btn btn-outline-primary btn-lg px-4 fw-semibold" %>
+        <%= link_to "Sign up now!", signup_path, class: "btn btn-primary btn-lg px-4 fw-semibold shadow-sm" %>
+      </div>
+    </div>
+  </div>
+<% end %>

@@ -1,4 +1,43 @@
 <% provide(:title, "About") %>
 
-<h1>About</h1>
-<p>About page</p>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">About This Project</h1>
+        <p class="lead text-muted">A social networking platform built with Ruby on Rails.</p>
+      </div>
+      
+      <div class="card shadow-sm border-0 mb-4 bg-body-tertiary">
+        <div class="card-body p-4">
+          <h4 class="fw-semibold mb-3">Project Overview</h4>
+          <p>
+            This application is a dynamic social networking platform developed to master full-stack web development. 
+            It serves as a playground for implementing core web features, database associations, and 
+            secure user authentication systems.
+          </p>
+          
+          <h5 class="fw-semibold mt-4 mb-3">Key Features</h5>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <ul class="list-unstyled mb-0">
+                <li><i class="bi bi-check2-circle text-primary me-2"></i> Global Micropost Feed</li>
+                <li><i class="bi bi-check2-circle text-primary me-2"></i> Secure User Authentication</li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <ul class="list-unstyled mb-0">
+                <li><i class="bi bi-check2-circle text-primary me-2"></i> Active Storage Image Upload</li>
+                <li><i class="bi bi-check2-circle text-primary me-2"></i> Responsive Dark Mode UI</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-5">
+        <%= link_to "Back to Home", root_path, class: "btn btn-primary rounded-pill px-4" %>
+      </div>
+    </div>
+  </div>
+</div>
