@@ -1,0 +1,12 @@
+<%# 1. Hapus baris user dari daftar %>
+<%= turbo_stream.remove "user_#{@user.id}" %>
+
+<%# 2. Update angka "following" di statistik (sesuaikan ID dengan di view statismu) %>
+<%= turbo_stream.replace "following" do %>
+  <%= current_user.following.count %>
+<% end %>
+
+<%# 3. Opsional: Jika ingin tetap mengupdate followers user tersebut (jika perlu) %>
+<%= turbo_stream.replace "followers_#{@user.id}" do %>
+  <%= @user.followers.count %>
+<% end %>

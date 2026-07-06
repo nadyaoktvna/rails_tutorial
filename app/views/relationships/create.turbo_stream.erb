@@ -1,0 +1,11 @@
+<%= turbo_stream.replace "follow_form" do %>
+  <%= render 'relationships/follow_form' %>
+<% end %>
+
+<%= turbo_stream.replace "followers" do %>
+  <%= @user.followers.count %>
+<% end %>
+
+<%= turbo_stream.replace "follow_form_#{@user.id}" do %>
+  <%= render 'relationships/unfollow', user: @user %>
+<% end %>

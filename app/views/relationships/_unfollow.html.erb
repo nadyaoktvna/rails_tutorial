@@ -1,0 +1,8 @@
+<%= form_with(model: current_user.active_relationships.find_by(followed_id: (defined?(user) ? user.id : @user.id)),
+              method: :delete,
+              data: { turbo_stream: true }) do |f| %>
+  
+  <%= f.button type: "submit", class: "btn btn-sm btn-outline-secondary", title: "Unfollow" do %>
+    <i class="bi bi-person-check"></i>
+  <% end %>
+<% end %>

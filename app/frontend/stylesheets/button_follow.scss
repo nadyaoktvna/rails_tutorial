@@ -1,0 +1,22 @@
+.btn-sm i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.toast-css-auto-hide {
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  
+  /* Animasi: Muncul (fade-in), diam, lalu hilang (fade-out) */
+  animation: fadeOutToast 4s forwards;
+}
+
+@keyframes fadeOutToast {
+  0% { opacity: 0; transform: translateY(-20px); }  /* Muncul dari atas */
+  10% { opacity: 1; transform: translateY(0); }     /* Diam */
+  80% { opacity: 1; }                               /* Tetap terlihat */
+  100% { opacity: 0; display: none; }               /* Menghilang */
+}
