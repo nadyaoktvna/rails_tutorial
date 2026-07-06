@@ -10,7 +10,7 @@ class SessionsController < ApplicationController
       if user.activated?
         log_in user
         params[:session][:remember_me] == '1' ? remember(user) : forget(user)
-        flash[:success] = "Welcome back!"
+        flash[:success] = "Welcome back #{user.name}!"
         redirect_back_or root_url
       else
         message  = "Account not activated. "
@@ -26,7 +26,6 @@ class SessionsController < ApplicationController
 
   def destroy
     log_out if logged_in?
-    flash[:success] = "Logged out successfully!"
     redirect_to root_url, status: :see_other
   end
 end
