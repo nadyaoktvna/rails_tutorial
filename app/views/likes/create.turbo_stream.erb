@@ -1,0 +1,9 @@
+<%= turbo_stream.replace "like_form_#{@micropost.id}" do %>
+  <%= render 'likes/unlike', micropost: @micropost %>
+<% end %>
+
+<%= turbo_stream.replace "like_count_#{@micropost.id}" do %>
+  <span id="like_count_<%= @micropost.id %>" class="ms-2 fw-bold">
+    <%= @micropost.likes.count %>
+  </span>
+<% end %>
