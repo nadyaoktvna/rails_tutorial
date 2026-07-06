@@ -1,0 +1,11 @@
+<div class="d-flex gap-4">
+  <div>
+    <span class="fw-bold"><%= @user.microposts.count %></span> posts
+  </div>
+  <%= link_to followers_user_path(@user), class: "text-decoration-none text-dark" do %>
+    <span id="followers" class="fw-bold"><%= @user.followers.count %></span> followers
+  <% end %>
+  <%= link_to following_user_path(@user), class: "text-decoration-none text-dark" do %>
+    <span id="following" class="fw-bold"><%= @user.following.count %></span> following
+  <% end %>
+</div>
