@@ -1,0 +1,65 @@
+<li id="micropost-<%= micropost.id %>" class="list-group-item d-flex p-3 shadow-sm mb-2 rounded-3 border-0">
+  
+  <div class="flex-shrink-0 mt-1 ">
+    <%= link_to gravatar_for(micropost.user, size: 50, class: "rounded-circle border border-2"), micropost.user %>
+  </div>
+
+  <div class="ms-3 flex-grow-1">
+    <div class="d-flex justify-content-between align-items-center">
+      <h6 class="mb-0 fw-bold">
+        <%= link_to micropost.user.name, micropost.user, class: "text-decoration-none text-reset" %>
+      </h6>
+      <% if current_user == micropost.user %>
+        <div class="d-flex gap-2">
+          <%= link_to edit_micropost_path(micropost), class: "btn btn-outline-secondary btn-sm border-1", title: "Edit post" do %>
+            <i class="bi bi-pencil-square"></i>
+          <% end %>
+
+          <%# Delete Button %>
+          <%= button_to micropost, method: :delete, 
+                        data: { turbo_confirm: "Are you sure?" }, 
+                        class: "btn btn-outline-danger btn-sm border-1",
+                        title: "Delete post" do %>
+            <i class="bi bi-trash"></i>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <p class="mt-2 mb-1"><%= micropost.content %></p>
+    
+    <% if micropost.image.attached? %>
+      <div class="mt-2">
+        <%= image_tag micropost.image.variant(resize_to_limit: [500, 500]), class: "img-fluid rounded" %>
+      </div>
+    <% end %>
+
+    <div class="d-flex align-items-center mb-2">
+      <div id="like_form_<%= micropost.id %>">
+        <% if current_user.liking?(micropost) %>
+          <%= render 'likes/unlike', micropost: micropost %>
+        <% else %>
+          <%= render 'likes/like', micropost: micropost %>
+        <% end %>
+      </div>
+      
+      <span id="like_count_<%= micropost.id %>" class="ms-2 fw-normal">
+        <%= micropost.likes.count %> likes
+      </span>
+    </div>
+
+    <div class="comments-section mt-2 border-top pt-2">
+      <div class="comments-section mt-2 pt-2">
+        <div id="comments_<%= micropost.id %>">
+          <%= render micropost.comments %>
+        </div>
+        
+        <%= render 'comments/form', micropost: micropost, comment: Comment.new %>
+    </div>
+
+    <span class="text-muted d-block mt-2">
+      <i class="bi bi-clock me-1"></i> Posted <%= time_ago_in_words(micropost.created_at) %> ago.
+    </span>
+
+  </div>
+</li>

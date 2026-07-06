@@ -1,0 +1,31 @@
+<%= form_with(model: @micropost, local: true, multipart: true) do |f| %>
+  <%= render 'shared/error_messages', object: f.object %>
+  
+  <div class="field mb-3">
+    <%= f.text_area :content, 
+                    placeholder: "What's on your mind?", 
+                    class: "form-control rounded-2 border-secondary-subtle p-3", 
+                    rows: 3 %>
+  </div>
+  
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="image-upload d-flex align-items-center gap-2">
+      <label for="micropost_image" class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1 mb-0">
+        <i class="bi bi-image"></i> Add Image
+      </label>
+
+      <%= f.file_field :image, 
+                       accept: "image/jpeg,image/gif,image/png", 
+                       class: "d-none", 
+                       id: "micropost_image" %>
+      
+      <span id="file-chosen" class="text-muted small">No file chosen</span>
+      
+      <button type="button" id="clear-file" class="btn btn-link btn-sm text-danger d-none p-0">
+        <i class="bi bi-x-circle"></i>
+      </button>
+    </div>
+    
+    <%= f.submit "Post", class: "btn btn-primary px-4 fw-bold" %>
+  </div>
+<% end %>
