@@ -66,6 +66,8 @@
       </div>
     </div>
 
+    <span class="text-muted small d-block mt-2 mb-3">Current Page: <%= @users.current_page %></span>
+    
     <%# TOMBOL PAGINATION BAWAH %>
     <div class="d-flex justify-content-center mt-3 mb-5">
       <%= will_paginate @users, renderer: WillPaginate::ActionView::BootstrapLinkRenderer, 
