@@ -1,14 +1,5 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
 
-# 1. Buat satu akun utama milikmu (Bisa disesuaikan nama dan emailnya)
+# 1. Buat satu akun utama
 User.create!(name:  "Admin Bali",
              email: "admin@gmail.com",
              password:              "password123",
@@ -17,8 +8,8 @@ User.create!(name:  "Admin Bali",
              activated: true,
              activated_at: Time.zone.now)
 
-# 2. Perintahkan Faker membuat 99 akun palsu
-99.times do |n|
+# 2. Perintahkan Faker membuat 50 akun palsu
+50.times do |n|
   name  = Faker::Name.name
   email = "pengguna-#{n+1}@example.com"
   password = "password123"
@@ -29,4 +20,14 @@ User.create!(name:  "Admin Bali",
                password_confirmation: password,
                activated: true,
                activated_at: Time.zone.now  )
+end
+
+# 3. Perintahkan Faker membuat 5 microposts untuk setiap akun
+users = User.order(:created_at).limit(50) 
+
+users.each do |user|
+  5.times do
+    content = Faker::Lorem.sentence(word_count: 5)
+    user.microposts.create!(content: content)
+  end
 end
